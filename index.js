@@ -50,6 +50,8 @@ app.get("/books/categ/:categId",(req,resp)=>{
 app.get("/books/title/:searchedText",(req,resp)=>{
     const {searchedText} = req.params
     const sql = "SELECT books.id, books.title,books.author,books.description,categories.name as category, books.cover,books.rating FROM books,categories WHERE books.category_id = categories.id and instr(books.title,?)>0 order by books.title"
+    console.log(sql,searchedText);
+    
     const values=[searchedText]
     db.query(sql,values,(err,res)=>{
         if(err){
@@ -123,7 +125,8 @@ app.put("/books/:id",(req,resp)=>{
         }if(res.affectedRows==0){
             return resp.status(404).json({error:"A megadott könyv nem létezik!"})
         }else{
-            return resp.status(200).send(res)
+            //return resp.status(200).send(res)
+            return resp.status(200).json({id:Number(id),title,author,description,cover,rating})
         }
     })
 })
